@@ -5,8 +5,5 @@ import com.example.planear.domain.repository.ArRepository
 class ObservePlanesUseCase(
     private val repository: ArRepository
 ) {
-
-    operator fun invoke(): Int {
-        return repository.getActivePlaneCount()
-    }
+    operator fun invoke() = repository.activePlaneCount
 }

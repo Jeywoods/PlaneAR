@@ -1,13 +1,17 @@
+
 package com.example.planear.domain.repository
+
+import kotlinx.coroutines.flow.StateFlow
 
 interface ArRepository {
 
-    fun getActivePlaneCount(): Int
+    val activePlaneCount: StateFlow<Int>
 
-    fun placeObject(
-        screenX: Float,
-        screenY: Float
-    )
+    val isObjectPlaced: StateFlow<Boolean>
+
+    fun updatePlaneCount(count: Int)
+
+    fun updateObjectPlaced(isPlaced: Boolean)
 
     fun deleteObject()
 }

@@ -3,41 +3,50 @@ package com.example.planear
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.example.planear.presentation.ui.ArScreen
+import com.example.planear.presentation.viewmodel.ArViewModel
 
 class MainActivity : ComponentActivity() {
+
+    private val viewModel: ArViewModel by viewModels {
+        object : ViewModelProvider.Factory {
+
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(
+                modelClass: Class<T>
+            ): T {
+                val application =
+                    application as PlaneARApplication
+
+                return ArViewModel(
+                    repository =
+                        application.container.arRepository
+                ) as T
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val planeCount = remember {
-                mutableIntStateOf(0)
-            }
-
-            val isObjectPlaced = remember {
-                mutableStateOf(false)
-            }
-            val clearObjectRequest = remember {
-                mutableIntStateOf(0)
-            }
+            val uiState by viewModel.uiState.collectAsState()
 
             ArScreen(
-                planeCount = planeCount.intValue,
-                isObjectPlaced = isObjectPlaced.value,
-                clearObjectRequest = clearObjectRequest.intValue,
-                onDeleteObject = {
-                    clearObjectRequest.intValue++
-                },
-                onPlaneCountChanged = { count ->
-                    planeCount.intValue = count
-                },
-                onObjectPlacedChanged = { placed ->
-                    isObjectPlaced.value = placed
-                }
+                planeCount = uiState.planeCount,
+                isObjectPlaced = uiState.isObjectPlaced,
+                clearObjectRequest = uiState.clearObjectRequest,
+                onPlaneCountChanged =
+                    viewModel::onPlaneCountChanged,
+                onObjectPlacedChanged =
+                    viewModel::onObjectPlacedChanged,
+                onDeleteObject =
+                    viewModel::deleteObject
             )
         }
     }

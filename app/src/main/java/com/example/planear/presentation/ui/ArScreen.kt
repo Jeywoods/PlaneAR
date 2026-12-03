@@ -73,12 +73,10 @@ fun ArScreen(
         }
 
         Text(
-            text = if (isObjectPlaced) {
-                "Объект размещён"
-            } else if (planeCount > 0) {
-                "Коснитесь найденной поверхности"
-            } else {
-                "Наведите камеру на поверхность"
+            text = when {
+                isObjectPlaced -> "Объект размещён"
+                planeCount > 0 -> "Коснитесь найденной поверхности"
+                else -> "Наведите камеру на поверхность"
             },
             modifier = Modifier
                 .align(Alignment.Center)
@@ -86,10 +84,7 @@ fun ArScreen(
                     Color(0xCC202428),
                     RoundedCornerShape(12.dp)
                 )
-                .padding(
-                    horizontal = 18.dp,
-                    vertical = 12.dp
-                ),
+                .padding(horizontal = 18.dp, vertical = 12.dp),
             color = Color.White,
             style = MaterialTheme.typography.bodyMedium
         )

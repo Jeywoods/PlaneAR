@@ -5,11 +5,7 @@ import com.example.planear.domain.repository.ArRepository
 class PlaceObjectUseCase(
     private val repository: ArRepository
 ) {
-
-    operator fun invoke(
-        screenX: Float,
-        screenY: Float
-    ) {
-        repository.placeObject(screenX, screenY)
+    operator fun invoke() {
+        repository.updateObjectPlaced(true)
     }
 }
